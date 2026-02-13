@@ -9,6 +9,7 @@ path=(
   /usr/local/sbin
   /opt/homebrew/bin
   $ZSH/bin
+  ~/.local/bin
   ./node_modules/.bin
   ~/.yarn/bin
   $HOME/Library/Application\ Support/itch/apps/butler
