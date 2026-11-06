@@ -142,6 +142,24 @@ install_dotfiles () {
   done
 }
 
+install_agent_files () {
+  info 'linking agent skills and Claude hooks'
+
+  local overwrite_all=false backup_all=false skip_all=false
+
+  for src in "$DOTFILES_ROOT"/agents/skills/*/
+  do
+    src="${src%/}"
+    link_file "$src" "$HOME/.agents/skills/$(basename "$src")"
+    link_file "$src" "$HOME/.claude/skills/$(basename "$src")"
+  done
+
+  for src in "$DOTFILES_ROOT"/claude/hooks/*
+  do
+    link_file "$src" "$HOME/.claude/hooks/$(basename "$src")"
+  done
+}
+
 install_brews () {
   if ! [ -f Brewfile ]
   then
@@ -154,6 +172,7 @@ install_brews () {
 
 setup_gitconfig
 install_dotfiles
+install_agent_files
 install_brews
 
 echo ''
