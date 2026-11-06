@@ -8,6 +8,7 @@ path=(
   /usr/local/bin
   /usr/local/sbin
   /opt/homebrew/bin
+  /opt/homebrew/sbin
   $ZSH/bin
   ~/.local/bin
   ./node_modules/.bin
