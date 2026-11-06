@@ -2,6 +2,9 @@
 # so it's accessible to non-interactive shells, e.g. Ruby Language Server
 # and Solargraph
 
+# non-login shells (e.g. Paseo terminals) skip zprofile, so load it here
+(( ${+config_files} )) || source ~/.zprofile
+
 # load everything but the path and completion files
 for file in ${${config_files:#*/path.zsh}:#*/completion.zsh}
 do
