@@ -110,13 +110,17 @@ Table cells can't hold newlines or code blocks, so for a draft that carries a ` 
 
 Draft comments in Kyle's voice: first person, direct, and brief. Use one point per comment, phrase questions as questions, and add a GitHub ` ```suggestion ` block when the fix is a line or two. For merged PRs, frame as follow-ups. Every draft starts with `🤖 `.
 
-After the list, show a collapsed **Dropped** section (one line each, with the reason) so Kyle can revive anything. Then ask for:
+When a draft is too long to read in a cell (multiple paragraphs or bullets), summarize it in the cell and quote the full text under the table, headed by its id. Kyle must be able to read every word that will post before he says "post".
 
-- which items to post, and any rewording (e.g. "post 1-4 and 6, reword 2: …")
-- the review event: `COMMENT`, `REQUEST_CHANGES`, or `APPROVE`. Merged PRs and Kyle's own PRs are `COMMENT` only.
-- a summary line for the review body. Offer a draft; it's optional.
+After the list, show a collapsed **Dropped** section (one line each, with the reason) so Kyle can revive anything. Then end with **one plan line** that picks the posting details yourself rather than asking about them:
 
-Iterate until he approves the final set.
+> Plan: post 1-3 as `COMMENT`, no summary. Say **post**, or adjust.
+
+- **Items**: everything in the checklist.
+- **Event**: `COMMENT` by default; `REQUEST_CHANGES` only when there's a Blocking item on an open PR that isn't Kyle's. Never `APPROVE` on your own. Merged PRs and Kyle's own PRs are `COMMENT` only.
+- **Summary**: none for a review with only one or two independent comments. Draft one (and quote it in the plan) only when there are several comments that need tying together, or when the event is `REQUEST_CHANGES`, which requires one.
+
+Kyle adjusts in free form ("drop 2", "reword 1: …", "request changes"). Re-show only what changed, with the updated plan line.
 
 ## 5. Post
 
@@ -125,9 +129,9 @@ Iterate until he approves the final set.
    {"commit_id": "<headRefOid>", "event": "COMMENT", "body": "🤖 …",
     "comments": [{"path": "…", "line": 42, "side": "RIGHT", "body": "🤖 …"}]}
    ```
-   Use `start_line` + `start_side` for multi-line ranges, and `side: "LEFT"` for comments on deleted lines. Omit `body` if Kyle didn't want a summary (and the event isn't `REQUEST_CHANGES`, which requires one).
-2. Run `~/.agents/skills/tag-team/review_lines.py <base> <headRefOid> <owner/repo> .context/tag-team/pr-<n>/review.json`. It moves comments that fall outside the diff hunks into the body as permalinked bullets (GitHub would otherwise reject the whole review) and fails if any body lacks 🤖. Tell Kyle about anything it moved.
-3. Show the final preview (event, summary, N inline comments, anything moved) and get an explicit go-ahead. Posting publishes under Kyle's name, so earlier approval of the checklist doesn't count.
+   Use `start_line` + `start_side` for multi-line ranges, and `side: "LEFT"` for comments on deleted lines. Omit `body` when the plan has no summary.
+2. Run `~/.agents/skills/tag-team/review_lines.py <base> <headRefOid> <owner/repo> .context/tag-team/pr-<n>/review.json`. It moves comments that fall outside the diff hunks into the body as permalinked bullets (GitHub would otherwise reject the whole review) and fails if any body lacks 🤖.
+3. Kyle's **post** on the plan line is the go-ahead, because he has seen every word and the posting details. Post as soon as the script runs, unless it moved a comment into the body. In that case, show the new body and ask again. Never post without an explicit "post" (or equivalent) from Kyle on the current plan.
 4. If the repo has a `pr` skill, follow its GitHub gotchas. Then post:
    `gh api repos/<o>/<r>/pulls/<n>/reviews --input .context/tag-team/pr-<n>/review.json`
    To reply to an existing thread instead: `gh api repos/<o>/<r>/pulls/<n>/comments/<comment_id>/replies -F body=@<file>`.
