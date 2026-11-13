@@ -11,17 +11,19 @@ path=(
   /opt/homebrew/sbin
   $ZSH/bin
   ~/.local/bin
-  ./node_modules/.bin
   ~/.yarn/bin
   $HOME/Library/Application\ Support/itch/apps/butler
   $path
 )
 
-path=(
-  # make sure ./bin is at the front so things like binstubs
-  # take precedence over system-wide libraries (e.g. bin/rake vs rake)
-  ./bin
-  $path
-)
+# Relative entries like ./bin and ./node_modules/.bin are deliberately not on
+# the PATH: they let any directory you cd into shadow commands like git or ls.
+# For projects you trust, opt in per-project with direnv instead. Add an
+# .envrc containing:
+#
+#   PATH_add bin
+#   PATH_add node_modules/.bin
+#
+# then run `direnv allow`.
 
 export PATH
