@@ -51,8 +51,6 @@
 
 [init]
   defaultBranch = main
-[commit]
-	template = /Users/kshipley/.gitmessage
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
