@@ -3,3 +3,5 @@
 *.swp
 .tags
 .sass-cache
+
+**/.claude/settings.local.json
