@@ -4,7 +4,7 @@
 # for more info.
 
 path=(
-  ${ASDF_DATA_DIR:-$HOME/.asdf}/shims
+  ${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims
   /usr/local/bin
   /usr/local/sbin
   /opt/homebrew/bin

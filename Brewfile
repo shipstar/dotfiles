@@ -2,7 +2,7 @@ tap "heroku/brew"
 tap "homebrew/bundle"
 tap "homebrew/services"
 
-brew "asdf"
+brew "mise"
 brew "coreutils"
 brew "curl"
 brew "direnv"
