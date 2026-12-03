@@ -1,9 +1,4 @@
-elixir 1.12.3
-erlang 24.1.1
-nodejs 23.3.0
-python 3.8.5
-ruby 4.0.9
+nodejs 24.21.0
+ruby 4.0.10
+rust 1.99.1
 uv 0.11.31
-yarn 1.22.10
-
-rust 1.83.0
